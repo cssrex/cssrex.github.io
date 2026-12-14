@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { site, intro, education, training } from '../site';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="소개">
+  <h1>소개</h1>
+  <div class="intro">
+    {intro.map((p) => <p>{p}</p>)}
+  </div>
+
+  <h2>학력</h2>
+  <ul class="timeline">
+    {education.map((e) => <li><strong>{e.name}</strong> <span class="muted">{e.period}</span></li>)}
+  </ul>
+
+  <h2>교육</h2>
+  <ul class="timeline">
+    {training.map((e) => <li><strong>{e.name}</strong> <span class="muted">{e.period}</span></li>)}
+  </ul>
+
+  <h2>프로젝트</h2>
+  <ul class="timeline">
+    {projects.map((p) => <li><a href={`/projects/${p.id}`}><strong>{p.data.title}</strong></a> <span class="muted">{p.data.period}</span></li>)}
+  </ul>
+
+  <h2>연락처</h2>
+  <ul>
+    <li>이메일: <a href={`mailto:${site.email}`}>{site.email}</a></li>
+    <li>GitHub: <a href={site.github}>{site.github.replace('https://', '')}</a></li>
+  </ul>
+</Base>

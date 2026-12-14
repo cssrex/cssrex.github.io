@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Intro from '../components/Intro.astro';
+import ProjectView from '../components/ProjectView.astro';
+import { site, education, training } from '../site';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="포트폴리오 (PDF용)">
+  <p class="no-print muted">브라우저에서 Ctrl+P → "PDF로 저장" (배경 그래픽 옵션은 끄고, 여백은 '기본'으로)</p>
+
+  <section>
+    <Intro />
+    <h2>학력 · 교육</h2>
+    <ul class="timeline">
+      {[...education, ...training].map((e) => <li><strong>{e.name}</strong> <span class="muted">{e.period}</span></li>)}
+    </ul>
+    <p class="muted">{site.email} · {site.github.replace('https://', '')}</p>
+  </section>
+
+  {projects.map((entry) => (
+    <section class="print-project"><ProjectView entry={entry} /></section>
+  ))}
+</Base>

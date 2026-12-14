@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Intro from '../components/Intro.astro';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base>
+  <Intro />
+
+  <h2 id="projects">프로젝트</h2>
+  <div class="cards">
+    {projects.map((p) => (
+      <a class="card" href={`/projects/${p.id}`}>
+        <h3>{p.data.title}</h3>
+        <p>{p.data.summary}</p>
+        <p class="muted">{p.data.period} · {p.data.role}</p>
+        <ul class="tags">{p.data.tags.map((t) => <li>{t}</li>)}</ul>
+      </a>
+    ))}
+  </div>
+
+  <p class="no-print" style="margin-top:2rem"><a href="/print">PDF용 전체 보기</a></p>
+</Base>

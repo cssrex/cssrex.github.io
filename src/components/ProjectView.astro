@@ -1,0 +1,29 @@
+---
+import { render } from 'astro:content';
+const { entry, showMetaLinks = true } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const yt = d.youtube ? `https://www.youtube.com/watch?v=${d.youtube}` : null;
+---
+<h1>{d.title}</h1>
+<p class="lead">{d.summary}</p>
+
+<dl class="meta">
+  <dt>기간</dt><dd>{d.period}</dd>
+  <dt>팀 구성</dt><dd>{d.team}</dd>
+  <dt>엔진</dt><dd>{d.engine}</dd>
+  <dt>내 역할</dt><dd>{d.role}</dd>
+  {showMetaLinks && d.github && <><dt>GitHub</dt><dd><a href={d.github}>{d.github}</a></dd></>}
+  {showMetaLinks && d.build && <><dt>빌드</dt><dd><a href={d.build}>{d.build}</a></dd></>}
+</dl>
+
+{d.youtube && (
+  <>
+    <div class="video">
+      <iframe src={`https://www.youtube-nocookie.com/embed/${d.youtube}`} title={`${d.title} 영상`} loading="lazy" allowfullscreen></iframe>
+    </div>
+    <p class="print-only">영상: <a href={yt}>{yt}</a></p>
+  </>
+)}
+
+<div class="prose"><Content /></div>

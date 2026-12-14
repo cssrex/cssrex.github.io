@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+import { site } from '../site';
+interface Props { title?: string; description?: string; }
+const { title, description = `${site.name} | ${site.role} 포트폴리오` } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | 게임 클라이언트 개발자 포트폴리오`;
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="/">{site.name}</a>
+        <nav>
+          <a href="/#projects">프로젝트</a>
+          <a href="/about">소개</a>
+        </nav>
+      </div>
+    </header>
+    <main><div class="wrap"><slot /></div></main>
+    <footer class="site">
+      <div class="wrap"><a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.github}>GitHub</a></div>
+    </footer>
+  </body>
+</html>
