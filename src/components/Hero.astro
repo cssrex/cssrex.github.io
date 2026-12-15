@@ -1,11 +1,10 @@
 ---
-import { site } from '../site';
+import { site, intro } from '../site';
 const { showToc = true } = Astro.props;
 // 첫 화면 아래에 이 페이지의 순서를 보여주는 목차
 const toc = [
   ['strengths', '강점'],
   ['projects', '프로젝트'],
-  ['about', '자기소개'],
   ['stack', '기술 스택'],
   ['education', '학력 · 교육'],
   ['contact', '연락처'],
@@ -14,10 +13,15 @@ const toc = [
 <section class="hero">
   <p class="eyebrow">{site.role}</p>
   <h1>{site.name}</h1>
-  <p class="tagline">{site.tagline}</p>
+  <div class="tagline">
+    {intro.map((p) => <p>{p}</p>)}
+  </div>
   {showToc && (
-    <nav class="toc no-print" aria-label="페이지 목차">
-      {toc.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
-    </nav>
+    <>
+      <p class="actions no-print"><a class="btn primary" href="#projects">프로젝트 보러가기 →</a></p>
+      <nav class="toc no-print" aria-label="페이지 목차">
+        {toc.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+      </nav>
+    </>
   )}
 </section>

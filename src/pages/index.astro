@@ -1,12 +1,12 @@
 ---
-// 한 페이지 구성: 첫인상 → 강점 → 프로젝트 → 자기소개 → 기술 스택 → 학력·교육 → 연락처
+// 한 페이지 구성: 첫인상(소개) → 강점 → 프로젝트 → 기술 스택 → 학력·교육 → 연락처
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Strengths from '../components/Strengths.astro';
 import Stack from '../components/Stack.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { site, intro, education, training } from '../site';
+import { site, education, training } from '../site';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base>
@@ -25,12 +25,6 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     </div>
   </section>
 
-  <section id="about">
-    <h2>자기소개</h2>
-    <div class="intro">
-      {intro.map((p) => <p>{p}</p>)}
-    </div>
-  </section>
 
   <section id="stack">
     <h2>기술 스택</h2>
