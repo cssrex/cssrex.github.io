@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 const { entry, prev, next } = Astro.props;
 ---
 <Base title={entry.data.title} description={entry.data.summary}>
-  <p class="crumb no-print"><a href="/projects">프로젝트</a> / {entry.data.title}</p>
+  <p class="crumb no-print"><a href="/#projects">← 전체 보기</a></p>
   <ProjectView entry={entry} />
 
   <nav class="pager no-print" aria-label="다른 프로젝트">

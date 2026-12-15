@@ -4,9 +4,6 @@ import { site } from '../site';
 interface Props { title?: string; description?: string; }
 const { title, description = `${site.name} | ${site.role} 포트폴리오` } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | 게임 클라이언트 개발자 포트폴리오`;
-const path = Astro.url.pathname;
-const isProjects = path.startsWith("/projects");
-const isAbout = !isProjects && !path.startsWith("/print");
 ---
 <!doctype html>
 <html lang="ko">
@@ -17,15 +14,6 @@ const isAbout = !isProjects && !path.startsWith("/print");
     <title>{fullTitle}</title>
   </head>
   <body>
-    <header class="site">
-      <div class="wrap">
-        <a class="brand" href="/">{site.brand}</a>
-        <nav>
-          <a href="/" aria-current={isAbout ? 'page' : undefined}>소개</a>
-          <a href="/projects" aria-current={isProjects ? 'page' : undefined}>프로젝트</a>
-        </nav>
-      </div>
-    </header>
     <main><div class="wrap"><slot /></div></main>
     <footer class="site">
       <div class="wrap">{site.name} · <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.github}>GitHub</a></div>

@@ -36,7 +36,8 @@ header.site a { color: var(--text); text-decoration: none; }
 header.site nav { display: flex; gap: 1.25rem; font-size: .95rem; }
 header.site .brand { font-weight: 700; }
 
-main { padding: 2.5rem 0 4rem; }
+main { padding: 3rem 0 4rem; }
+section { scroll-margin-top: 1.5rem; }
 h1 { font-size: 2rem; line-height: 1.3; margin: 0 0 .5rem; }
 h2 { font-size: 1.4rem; margin: 2.5rem 0 .75rem; padding-bottom: .4rem; border-bottom: 1px solid var(--line); }
 h3 { font-size: 1.1rem; margin: 1.75rem 0 .5rem; }
@@ -90,7 +91,7 @@ footer.site { border-top: 1px solid var(--line); padding: 1.5rem 0; color: var(-
 header.site nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
 
 /* ---------- 홈: 첫 화면 ---------- */
-.hero { padding: 1.5rem 0 1rem; }
+.hero { padding: 2.5rem 0 1.5rem; }
 .hero .eyebrow { margin: 0 0 .25rem; color: var(--accent); font-weight: 600; font-size: .95rem; }
 .hero h1 { font-size: 2.6rem; margin: 0 0 .5rem; }
 .hero .tagline { font-size: 1.2rem; color: var(--muted); margin: 0; max-width: 36rem; }
@@ -99,6 +100,10 @@ header.site nav a[aria-current="page"] { color: var(--accent); font-weight: 600;
 .btn:hover { border-color: var(--accent); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .small { font-size: .9rem; }
+.toc { display: flex; flex-wrap: wrap; gap: .25rem 0; margin-top: 1.75rem; font-size: .95rem; }
+.toc a { color: var(--muted); text-decoration: none; padding-right: .9rem; margin-right: .9rem; border-right: 1px solid var(--line); line-height: 1.2; }
+.toc a:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.toc a:hover { color: var(--accent); }
 
 /* ---------- 강점 ---------- */
 .strengths { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
