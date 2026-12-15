@@ -1,23 +1,11 @@
 ---
-// 메인 페이지와 PDF 첫 장에서 함께 쓰는 소개 블록
-import { site, strengths, stack } from '../site';
-const { headingTag = 'h1' } = Astro.props;
-const H = headingTag;
+// PDF 첫 장에서 쓰는 요약 블록 (이름 · 강점 · 기술 스택)
+import Hero from './Hero.astro';
+import Strengths from './Strengths.astro';
+import Stack from './Stack.astro';
 ---
-<H class="title">{site.name}</H>
-<p class="lead">{site.tagline}<br /><span class="role">{site.role}</span></p>
-
+<Hero showButtons={false} />
 <h2>강점</h2>
-<ol class="strengths">
-  {strengths.map((s) => (
-    <li>
-      <strong>{s.title}</strong>
-      <p>{s.desc} <span class="muted">— {s.link ? <a href={s.link}>{s.project}</a> : s.project}</span></p>
-    </li>
-  ))}
-</ol>
-
+<Strengths />
 <h2>기술 스택</h2>
-<dl class="meta stack">
-  {stack.map((s) => (<><dt>{s.label}</dt><dd>{s.items}</dd></>))}
-</dl>
+<Stack />

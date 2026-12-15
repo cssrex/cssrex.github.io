@@ -1,0 +1,14 @@
+---
+const { entry } = Astro.props;
+const d = entry.data;
+---
+<a class="card" href={`/projects/${entry.id}`}>
+  {d.cover ? <img class="thumb" src={d.cover} alt="" loading="lazy" /> : <div class="thumb empty"><span>{d.title}</span></div>}
+  <div class="body">
+    <p class="period">{d.period} · {d.team}</p>
+    <h3>{d.title}</h3>
+    <p>{d.summary}</p>
+    <p class="role"><strong>담당</strong> {d.role}</p>
+    <ul class="tags">{d.tags.map((t) => <li>{t}</li>)}</ul>
+  </div>
+</a>

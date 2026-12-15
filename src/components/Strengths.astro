@@ -1,0 +1,13 @@
+---
+import { strengths } from '../site';
+---
+<ol class="strengths">
+  {strengths.map((s, i) => (
+    <li>
+      <span class="num">0{i + 1}</span>
+      <strong>{s.title}</strong>
+      <p>{s.desc}</p>
+      <p class="from">{s.link ? <a href={s.link}>{s.project} →</a> : s.project}</p>
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,15 @@
+---
+import { site } from '../site';
+const { showButtons = true } = Astro.props;
+---
+<section class="hero">
+  <p class="eyebrow">{site.role}</p>
+  <h1>{site.name}</h1>
+  <p class="tagline">{site.tagline}</p>
+  {showButtons && (
+    <p class="actions no-print">
+      <a class="btn primary" href="#projects">프로젝트 보기</a>
+      <a class="btn" href="/about">소개 보기</a>
+    </p>
+  )}
+</section>

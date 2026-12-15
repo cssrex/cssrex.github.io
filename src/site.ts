@@ -1,5 +1,6 @@
 // 사이트 전체에서 쓰는 개인 정보. 여기만 고치면 모든 페이지에 반영됩니다.
 export const site = {
+  brand: '포트폴리오',   // 왼쪽 위에 표시되는 문구
   name: '최유완',
   role: '언리얼 엔진 신입 클라이언트 개발자',
   tagline: '플레이하는 사람과 만드는 사람 모두에게 추억을 남기는 게임을 만드는 개발자',
@@ -31,12 +32,11 @@ export const strengths = [
 
 // 실제로 사용한 기술만 적습니다.
 export const stack = [
-  { label: '엔진', items: 'Unreal Engine 5.6' },
+  { label: '엔진', items: 'Unreal Engine 5' },
   { label: '언어', items: 'C++, Blueprint' },
-  { label: '게임플레이', items: 'Gameplay Framework, Actor Component, Subsystem, Data Table, Data Asset' },
-  { label: '애니메이션', items: 'Anim Instance, Blend Space, Aim Offset, Anim Montage, Control Rig(발 IK)' },
-  { label: '네트워크', items: 'Replication, RPC, Online Subsystem Steam, Advanced Sessions' },
-  { label: '협업', items: 'Git, GitHub, FigJam' },
+  { label: '주요 경험', items: 'Gameplay Framework, 애니메이션 시스템 (Anim Instance · Montage · Aim Offset · Control Rig), 리플리케이션 (RPC · OnRep)' },
+  { label: '네트워크', items: 'Online Subsystem (Steam), Advanced Sessions' },
+  { label: '협업', items: 'Git, GitHub, Notion, FigJam' },
 ];
 
 export const education = [

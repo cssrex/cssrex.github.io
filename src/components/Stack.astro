@@ -1,0 +1,6 @@
+---
+import { stack } from '../site';
+---
+<dl class="meta stack">
+  {stack.map((s) => (<><dt>{s.label}</dt><dd>{s.items}</dd></>))}
+</dl>

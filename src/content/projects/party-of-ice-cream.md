@@ -8,6 +8,7 @@ engine: "Unreal Engine 5.6 / C++"
 role: "Steam 멀티플레이 세션, 게임 흐름(GameMode·GameState), 웨이브 스폰·몬스터 풀링, 공용 스킬(박격포)"
 tags: ["UE5", "C++", "Multiplayer", "Replication", "Steam", "Object Pooling"]
 youtube: "mtEVo_14Kwg"
+cover: "/images/party-of-ice-cream/main.png"
 # build: "빌드 다운로드 링크 (itch.io 등)"
 # github: "https://github.com/..."
 ---

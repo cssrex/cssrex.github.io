@@ -8,6 +8,7 @@ engine: "Unreal Engine 5.6 / C++"
 role: "캐릭터(이동·애니메이션), 공용 스탯 컴포넌트, 인벤토리 시스템, 맵 제작"
 tags: ["UE5", "C++", "Animation", "Actor Component", "Inventory", "Data Asset"]
 # youtube: "플레이 영상 ID"
+# cover: "/images/beyond-override/main.png"
 ---
 
 <!-- TODO: 대표 스크린샷 (/images/beyond-override/main.png) -->
