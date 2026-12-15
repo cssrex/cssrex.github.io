@@ -1,32 +1,13 @@
 ---
-import Base from '../layouts/Base.astro';
-import Stack from '../components/Stack.astro';
-import { site, intro, education, training } from '../site';
+// 예전 주소(/about)로 들어오면 첫 화면(소개)으로 보냅니다.
 ---
-<Base title="소개">
-  <h1>소개</h1>
-  <div class="intro">
-    {intro.map((p) => <p>{p}</p>)}
-  </div>
-
-  <h2>기술 스택</h2>
-  <Stack />
-
-  <h2>학력</h2>
-  <ul class="timeline">
-    {education.map((e) => <li><strong>{e.name}</strong> <span class="muted">{e.period}</span></li>)}
-  </ul>
-
-  <h2>교육</h2>
-  <ul class="timeline">
-    {training.map((e) => <li><strong>{e.name}</strong> <span class="muted">{e.period}</span></li>)}
-  </ul>
-
-  <h2>연락처</h2>
-  <ul>
-    <li>이메일: <a href={`mailto:${site.email}`}>{site.email}</a></li>
-    <li>GitHub: <a href={site.github}>{site.github.replace('https://', '')}</a></li>
-  </ul>
-
-  <p class="no-print" style="margin-top:2.5rem"><a class="btn primary" href="/#projects">프로젝트 보러 가기</a></p>
-</Base>
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0; url=/" />
+    <link rel="canonical" href="/" />
+    <title>소개</title>
+  </head>
+  <body><a href="/">소개 페이지로 이동</a></body>
+</html>

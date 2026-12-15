@@ -5,8 +5,8 @@ interface Props { title?: string; description?: string; }
 const { title, description = `${site.name} | ${site.role} 포트폴리오` } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | 게임 클라이언트 개발자 포트폴리오`;
 const path = Astro.url.pathname;
-const isAbout = path.startsWith('/about');
-const isProjects = path.startsWith('/projects');
+const isProjects = path.startsWith("/projects");
+const isAbout = !isProjects && !path.startsWith("/print");
 ---
 <!doctype html>
 <html lang="ko">
@@ -21,8 +21,8 @@ const isProjects = path.startsWith('/projects');
       <div class="wrap">
         <a class="brand" href="/">{site.brand}</a>
         <nav>
-          <a href="/about" aria-current={isAbout ? 'page' : undefined}>소개</a>
-          <a href="/#projects" aria-current={isProjects ? 'page' : undefined}>프로젝트</a>
+          <a href="/" aria-current={isAbout ? 'page' : undefined}>소개</a>
+          <a href="/projects" aria-current={isProjects ? 'page' : undefined}>프로젝트</a>
         </nav>
       </div>
     </header>

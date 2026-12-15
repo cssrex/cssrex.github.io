@@ -1,10 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
+// 소개 (첫 화면)
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Strengths from '../components/Strengths.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+import Stack from '../components/Stack.astro';
+import { site, intro, education, training } from '../site';
 ---
 <Base>
   <Hero />
@@ -12,10 +12,29 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   <h2>강점</h2>
   <Strengths />
 
-  <h2 id="projects">프로젝트</h2>
-  <div class="cards">
-    {projects.map((p) => <ProjectCard entry={p} />)}
+  <h2>자기소개</h2>
+  <div class="intro">
+    {intro.map((p) => <p>{p}</p>)}
   </div>
 
-  <p class="no-print muted small" style="margin-top:2rem"><a href="/print">PDF용 전체 보기</a></p>
+  <h2>기술 스택</h2>
+  <Stack />
+
+  <h2>학력</h2>
+  <ul class="timeline">
+    {education.map((e) => <li><strong>{e.name}</strong> <span class="muted">{e.period}</span></li>)}
+  </ul>
+
+  <h2>교육</h2>
+  <ul class="timeline">
+    {training.map((e) => <li><strong>{e.name}</strong> <span class="muted">{e.period}</span></li>)}
+  </ul>
+
+  <h2>연락처</h2>
+  <ul>
+    <li>이메일: <a href={`mailto:${site.email}`}>{site.email}</a></li>
+    <li>GitHub: <a href={site.github}>{site.github.replace('https://', '')}</a></li>
+  </ul>
+
+  <p class="no-print" style="margin-top:2.5rem"><a class="btn primary" href="/projects">프로젝트 보러 가기 →</a></p>
 </Base>

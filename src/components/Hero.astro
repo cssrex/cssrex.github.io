@@ -8,8 +8,8 @@ const { showButtons = true } = Astro.props;
   <p class="tagline">{site.tagline}</p>
   {showButtons && (
     <p class="actions no-print">
-      <a class="btn primary" href="#projects">프로젝트 보기</a>
-      <a class="btn" href="/about">소개 보기</a>
+      <a class="btn primary" href="/projects">프로젝트 보기</a>
+      <a class="btn" href={`mailto:${site.email}`}>연락하기</a>
     </p>
   )}
 </section>
